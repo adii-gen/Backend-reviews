@@ -1,0 +1,1 @@
+ALTER TABLE "articles" ADD COLUMN "article_link" text;
