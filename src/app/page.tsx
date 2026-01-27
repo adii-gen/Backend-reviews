@@ -1,16 +1,16 @@
-'use client'
-import { useRouter } from 'next/navigation'
-import React, { useEffect } from 'react'
+'use client';
 
-const page = () => {
-  const router=useRouter()
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+
+const Page = () => {
+  const router = useRouter();
+
   useEffect(() => {
-  router.push('/dashboard')
-  }, [router])
-  
-  return (
-    <div></div>
-  )
-}
+    router.push('/dashboard');
+  }, [router]);
 
-export default page
+  return null; // no UI needed
+};
+
+export default Page;

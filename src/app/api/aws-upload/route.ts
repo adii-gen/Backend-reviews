@@ -328,7 +328,7 @@ export async function POST(request: NextRequest) {
     
     const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9-]/g, '');
     const fileName = `${Date.now()}-${baseName}${compressed.extension}`;
-    const key = `nofa/images/${fileName}`;
+    const key = `reviews/images/${fileName}`;
 
     const command = new PutObjectCommand({
       Bucket: process.env.AWS_S3_BUCKET_NAME!,

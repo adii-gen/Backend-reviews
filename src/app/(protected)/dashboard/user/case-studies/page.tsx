@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 // "use client";
 
 // import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
@@ -166,6 +169,58 @@ type Block = {
   type: BlockType;
   value: any;
 };
+function ImageUploader({
+  onUploaded,
+}: {
+  onUploaded: (url: string) => void;
+}) {
+  const [uploading, setUploading] = useState(false);
+
+  const uploadImage = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/aws-upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      onUploaded(data.url); // 🔥 FINAL URL
+    } catch (err) {
+      console.error(err);
+      alert("Image upload failed");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  };
+
+  return (
+    <div>
+      <input
+        type="file"
+        accept="image/*"
+        onChange={uploadImage}
+      />
+      {uploading && (
+        <p style={{ fontSize: 12, color: "#6b7280" }}>
+          Uploading image…
+        </p>
+      )}
+    </div>
+  );
+}
 
 export default function CreateCaseStudyPage() {
   const user = useCurrentUser();
@@ -358,24 +413,72 @@ export default function CreateCaseStudyPage() {
               />
             )}
 
-            {block.type === "images" && (
-              <input
-                placeholder="Image URLs (comma separated)"
-                onChange={(e) =>
-                  updateBlock(
-                    block.id,
-                    "value",
-                    e.target.value.split(",")
-                  )
-                }
-                style={{
-                  width: "100%",
-                  padding: 10,
-                  borderRadius: 8,
-                  border: "1px solid #d1d5db",
-                }}
-              />
-            )}
+           {block.type === "images" && (
+  <div>
+    <ImageUploader
+      onUploaded={(url) => {
+        const existing = Array.isArray(block.value)
+          ? block.value
+          : [];
+
+        updateBlock(block.id, "value", [...existing, url]);
+      }}
+    />
+
+    {/* Preview uploaded images */}
+    <div
+      style={{
+        display: "flex",
+        gap: 10,
+        marginTop: 12,
+        flexWrap: "wrap",
+      }}
+    >
+      {Array.isArray(block.value) &&
+        block.value.map((img: string, i: number) => (
+          <div key={i} style={{ position: "relative" }}>
+            <img
+              src={img}
+              alt=""
+              style={{
+                width: 120,
+                height: 80,
+                objectFit: "cover",
+                borderRadius: 6,
+                border: "1px solid #e5e7eb",
+              }}
+            />
+
+            {/* remove image */}
+            <button
+              onClick={() =>
+                updateBlock(
+                  block.id,
+                  "value",
+                  block.value.filter((_: any, idx: number) => idx !== i)
+                )
+              }
+              style={{
+                position: "absolute",
+                top: -6,
+                right: -6,
+                background: "#ef4444",
+                color: "#fff",
+                border: "none",
+                borderRadius: "50%",
+                width: 20,
+                height: 20,
+                cursor: "pointer",
+                fontSize: 12,
+              }}
+            >
+              ✕
+            </button>
+          </div>
+        ))}
+    </div>
+  </div>
+)}
           </div>
         ))}
       </div>

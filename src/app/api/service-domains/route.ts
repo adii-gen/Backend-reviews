@@ -2,7 +2,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { ServiceDomainsTable } from "@/db/schema";
-import { eq } from "drizzle-orm";
 
 /* =======================
    GET: All Service Domains
