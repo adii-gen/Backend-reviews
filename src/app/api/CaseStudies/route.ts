@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     // ❌ userId missing
     if (!userId) {
       return NextResponse.json(
-        { success: false, message: "User ID is required in headers" },
+        { success: false, message: "Key is required in headers" },
         { status: 400 }
       );
     }
@@ -25,6 +25,7 @@ export async function POST(req: Request) {
       .select({
         id: CaseStudiesTable.id,
         status: CaseStudiesTable.status,
+        caseStudyName: CaseStudiesTable.caseStudyName,
         // createdAt: CaseStudiesTable.createdAt,
         data: CaseStudiesTable.data,
 

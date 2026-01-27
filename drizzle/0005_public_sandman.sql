@@ -1,0 +1,1 @@
+ALTER TABLE "case_studies" ADD COLUMN "case_study_name" text NOT NULL;

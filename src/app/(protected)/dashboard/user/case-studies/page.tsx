@@ -224,6 +224,8 @@ function ImageUploader({
 
 export default function CreateCaseStudyPage() {
   const user = useCurrentUser();
+  const [caseStudyName, setCaseStudyName] = useState("");
+
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -267,6 +269,7 @@ export default function CreateCaseStudyPage() {
           userId: user.id,
           serviceDomainId: "f4d36e16-5c3e-4129-a79b-44de5f672671",
           categoryId: "8ad9fcf3-ec34-4040-95ff-26f558c931a3",
+          caseStudyName,
           data: { blocks },
         }),
       });
@@ -299,10 +302,20 @@ export default function CreateCaseStudyPage() {
       <h1 style={{ fontSize: 28, fontWeight: 600 }}>
         Create Case Study
       </h1>
-      <p style={{ color: "#6b7280", marginTop: 4 }}>
-        Build your case study section by section
-      </p>
-
+<input
+  placeholder="Case Study Name"
+  value={caseStudyName}
+  onChange={(e) => setCaseStudyName(e.target.value)}
+  style={{
+    width: "100%",
+    padding: "12px 14px",
+    marginTop: 16,
+    borderRadius: 10,
+    border: "1px solid #d1d5db",
+    fontSize: 16,
+  }}
+/>
+    <input type="text" />
       {/* Sections */}
       <div style={{ marginTop: 32 }}>
         {blocks.map((block, index) => (

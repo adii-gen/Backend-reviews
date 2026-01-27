@@ -161,7 +161,7 @@ export const CaseStudiesTable = pgTable(
      * }
      */
     data: jsonb("data").notNull(),
-
+    caseStudyName:text("case_study_name").notNull(),
     status: text("status").default("DRAFT").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
