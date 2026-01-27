@@ -87,6 +87,98 @@
 // export default Page;
 
 
+// 'use client';
+
+// import React, { useEffect, useState } from 'react';
+// import { Copy, Check } from 'lucide-react';
+
+// interface User {
+//   id: string;
+//   apiKey: string;
+// }
+
+// export default function AdminUsersPage() {
+//   const [users, setUsers] = useState<User[]>([]);
+//   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+//   // 🔹 Mock API call (replace with real API)
+//   useEffect(() => {
+//     const fetchUsers = async () => {
+//       // Example response
+//       const data: User[] = [
+//         { id: 'USR_1001', apiKey: 'sk_live_ajsd9823ksd' },
+//         { id: 'USR_1002', apiKey: 'sk_live_kasd9823aaa' },
+//         { id: 'USR_1003', apiKey: 'sk_live_2398asdjhs' },
+//       ];
+//       setUsers(data);
+//     };
+
+//     fetchUsers();
+//   }, []);
+
+//   const copyKey = async (key: string, userId: string) => {
+//     await navigator.clipboard.writeText(key);
+//     setCopiedId(userId);
+//     setTimeout(() => setCopiedId(null), 1500);
+//   };
+
+//   return (
+//     <div className="p-8 max-w-6xl mx-auto">
+//       <h1 className="text-2xl font-bold mb-6"> Admin – Users & Keys</h1>
+
+//       <div className="bg-white rounded-xl shadow border">
+//         <div className="grid grid-cols-3 font-semibold text-sm text-gray-600 px-6 py-4 border-b">
+//           <span>User ID</span>
+//           <span>API Key</span>
+//           <span className="text-right">Action</span>
+//         </div>
+
+//         {users.map((user) => (
+//           <div
+//             key={user.id}
+//             className="grid grid-cols-3 items-center px-6 py-4 border-b last:border-b-0 hover:bg-gray-50"
+//           >
+//             {/* User ID */}
+//             <span className="font-medium">{user.id}</span>
+
+//             {/* API Key */}
+//             <span className="font-mono text-sm text-gray-700 truncate max-w-[280px]">
+//               {user.apiKey}
+//             </span>
+
+//             {/* Copy Button */}
+//             <div className="flex justify-end">
+//               <button
+//                 onClick={() => copyKey(user.apiKey, user.id)}
+//                 className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg border hover:bg-gray-100 transition"
+//               >
+//                 {copiedId === user.id ? (
+//                   <>
+//                     <Check size={16} className="text-green-600" />
+//                     Copied
+//                   </>
+//                 ) : (
+//                   <>
+//                     <Copy size={16} />
+//                     Copy Key
+//                   </>
+//                 )}
+//               </button>
+//             </div>
+//           </div>
+//         ))}
+
+//         {users.length === 0 && (
+//           <div className="p-6 text-center text-gray-500">
+//             No users found
+//           </div>
+//         )}
+//       </div>
+//     </div>
+//   );
+// }
+
+
 'use client';
 
 import React, { useEffect, useState } from 'react';
@@ -94,42 +186,46 @@ import { Copy, Check } from 'lucide-react';
 
 interface User {
   id: string;
-  apiKey: string;
+  name: string;
 }
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // 🔹 Mock API call (replace with real API)
-  useEffect(() => {
-    const fetchUsers = async () => {
-      // Example response
-      const data: User[] = [
-        { id: 'USR_1001', apiKey: 'sk_live_ajsd9823ksd' },
-        { id: 'USR_1002', apiKey: 'sk_live_kasd9823aaa' },
-        { id: 'USR_1003', apiKey: 'sk_live_2398asdjhs' },
-      ];
-      setUsers(data);
-    };
+ useEffect(() => {
+  const fetchUsers = async () => {
+    try {
+      const res = await fetch('/api/users');
+      const json = await res.json();
 
-    fetchUsers();
-  }, []);
+      if (json.success) {
+        setUsers(json.data);
+      }
+    } catch (error) {
+      console.error('Failed to fetch users', error);
+    }
+  };
 
-  const copyKey = async (key: string, userId: string) => {
-    await navigator.clipboard.writeText(key);
-    setCopiedId(userId);
+  fetchUsers();
+}, []);
+
+
+  const copyId = async (id: string) => {
+    await navigator.clipboard.writeText(id);
+    setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1500);
   };
 
   return (
     <div className="p-8 max-w-6xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6"> Admin – Users & Keys</h1>
+      <h1 className="text-2xl font-bold mb-6">Admin – Users</h1>
 
       <div className="bg-white rounded-xl shadow border">
         <div className="grid grid-cols-3 font-semibold text-sm text-gray-600 px-6 py-4 border-b">
-          <span>User ID</span>
-          <span>API Key</span>
+          <span>User Name</span>
+                    <span>Key</span>
+
           <span className="text-right">Action</span>
         </div>
 
@@ -138,18 +234,21 @@ export default function AdminUsersPage() {
             key={user.id}
             className="grid grid-cols-3 items-center px-6 py-4 border-b last:border-b-0 hover:bg-gray-50"
           >
-            {/* User ID */}
-            <span className="font-medium">{user.id}</span>
 
-            {/* API Key */}
-            <span className="font-mono text-sm text-gray-700 truncate max-w-[280px]">
-              {user.apiKey}
+            {/* User ID */}
+            <span className="font-mono text-sm truncate">
+                    {user.name}
+            </span>
+
+            {/* User Name */}
+            <span className="font-medium">
+              {user.id}
             </span>
 
             {/* Copy Button */}
             <div className="flex justify-end">
               <button
-                onClick={() => copyKey(user.apiKey, user.id)}
+                onClick={() => copyId(user.id)}
                 className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg border hover:bg-gray-100 transition"
               >
                 {copiedId === user.id ? (
@@ -160,7 +259,7 @@ export default function AdminUsersPage() {
                 ) : (
                   <>
                     <Copy size={16} />
-                    Copy Key
+                    Copy ID
                   </>
                 )}
               </button>
