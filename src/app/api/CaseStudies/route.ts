@@ -25,18 +25,18 @@ export async function POST(req: Request) {
       .select({
         id: CaseStudiesTable.id,
         status: CaseStudiesTable.status,
-        createdAt: CaseStudiesTable.createdAt,
+        // createdAt: CaseStudiesTable.createdAt,
         data: CaseStudiesTable.data,
 
-        serviceDomain: {
-          id: ServiceDomainsTable.id,
-          name: ServiceDomainsTable.name,
-        },
+        // serviceDomain: {
+        //   id: ServiceDomainsTable.id,
+        //   name: ServiceDomainsTable.name,
+        // },
 
-        category: {
-          id: ServiceCategoriesTable.id,
-          name: ServiceCategoriesTable.name,
-        },
+        // category: {
+        //   id: ServiceCategoriesTable.id,
+        //   name: ServiceCategoriesTable.name,
+        // },
       })
       .from(CaseStudiesTable)
       .leftJoin(
